@@ -1,0 +1,56 @@
+[build-system]
+requires = ["setuptools>=65.5.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "toronto-crime-classification"
+version = "0.2.0"
+description = "Production-grade geospatial & tabular ML pipeline for Toronto Major Crime Indicators (MCI_CATEGORY)."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "catboost==1.2.10",
+    "fastapi==0.168.0",
+    "holidays==0.110",
+    "joblib==1.6.0",
+    "lightgbm==4.7.0",
+    "matplotlib==3.11.2",
+    "numpy==2.4.6",
+    "optuna==5.1.0",
+    "pandas==3.1.2",
+    "plotly==7.2.0",
+    "pydantic==2.14.4",
+    "pydeck==0.9.4",
+    "scikit-learn==1.9.1",
+    "seaborn==0.13.2",
+    "shap==0.51.0",
+    "streamlit==1.68.0",
+    "uvicorn[standard]==0.56.0",
+    "xgboost==3.2.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "httpx==0.29.0",
+    "pytest==9.2.0",
+    "ruff==0.17.7",
+]
+
+[tool.setuptools.packages.find]
+include = ["src*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+extend-exclude = ["*.ipynb"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["E501"]
+
+[tool.ruff.lint.isort]
+force-sort-within-sections = true
